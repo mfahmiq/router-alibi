@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """The Router's Alibi — make.fun bounty entry.
 
-Writes the champion one-liner to /output/entry.txt (and to entry.txt
-when run locally). Deterministic: the same bytes on every run.
+Writes the champion one-liner to entry.txt inside the output
+directory given by MAKEFUN_OUTPUT_DIR (default "/output").
+Deterministic: the same bytes on every run, no network, no clock,
+no randomness, Python 3.13 standard library only.
 """
 
 import os
@@ -10,12 +12,22 @@ import os
 ENTRY = "I was updating my firmware. Yes, during your job interview. No, I don't see the problem."
 
 
+def resolve_output_dir() -> str:
+    """Return the directory entry.txt must be written to.
+
+    The grader sets MAKEFUN_OUTPUT_DIR; when it is absent (local
+    runs) the default is "/output". The script never writes next to
+    itself, because the grader's directory is read-only.
+    """
+    return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
+
 def validate_entry(text: str) -> str:
-    """Validate the entry before it is written.
+    """Validate the entry and return the payload to write.
 
     The bounty requires a single one-liner: 1-140 characters, exactly
-    one line, valid UTF-8. Returns the normalised payload (entry +
-    trailing newline) so the writer never has to guess the format.
+    one line, valid UTF-8. The returned payload is the entry plus one
+    trailing newline.
     """
     if not isinstance(text, str):
         raise TypeError("entry must be a string")
@@ -35,21 +47,28 @@ def write_entry(path: str, payload: str) -> None:
         f.write(payload)
 
 
-def main() -> None:
-    payload = validate_entry(ENTRY)
-    out_dir = "/output"
-    if os.path.isdir(out_dir):
-        write_entry(os.path.join(out_dir, "entry.txt"), payload)
-    write_entry(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"), payload)
-    # Read-back verification: the file on disk must be byte-identical
-    # to what validation produced, otherwise the entry is not trusted.
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt"), "r", encoding="utf-8") as f:
+def verify_written(path: str, payload: str) -> None:
+    """Read the file back and confirm it is byte-identical to ``payload``.
+
+    The file on disk must match exactly what validation produced,
+    otherwise the entry is not trusted.
+    """
+    with open(path, "r", encoding="utf-8") as f:
         written = f.read()
     if written != payload:
         raise SystemExit(
             f"verification failed: entry.txt does not match ENTRY "
             f"(wrote {len(written)} chars, expected {len(payload)})"
         )
+
+
+def main() -> None:
+    payload = validate_entry(ENTRY)
+    out_dir = resolve_output_dir()
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    write_entry(target, payload)
+    verify_written(target, payload)
 
 
 if __name__ == "__main__":

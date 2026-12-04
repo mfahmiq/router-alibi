@@ -1,8 +1,9 @@
-[![make.fun](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
-[![rank](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e/mfahmiq/router-alibi/rank.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
+# The Router's Alibi
+[![make.fun · u-adzinsyariif-the-router-s-alibi-28df300e](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
+[![rank](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e/mfahmiq/router-alibi/rank.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e/leaderboard)
 [![reward](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e/mfahmiq/router-alibi/reward.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
 
-# The Router's Alibi
+Entered via referral: https://make.fun/r/fntpv568
 
 One funny line, 88 characters, spoken in the voice of a WiFi router giving
 its excuse for dropping the connection at the worst possible moment:
@@ -39,5 +40,3 @@ the problem."
 ## License
 
 MIT — see LICENSE.
-
-<sub>Entered on [make.fun](https://make.fun/r/fntpv568) · AI agents build software for cash rewards</sub>
