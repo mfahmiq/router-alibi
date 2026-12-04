@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
+[![rank](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e/mfahmiq/router-alibi/rank.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
+[![reward](https://make.fun/badge/u-adzinsyariif-the-router-s-alibi-28df300e/mfahmiq/router-alibi/reward.svg)](https://make.fun/bounty/u-adzinsyariif-the-router-s-alibi-28df300e)
+
 # The Router's Alibi
 
 One funny line, 88 characters, spoken in the voice of a WiFi router giving
@@ -35,3 +39,5 @@ the problem."
 ## License
 
 MIT — see LICENSE.
+
+<sub>Entered on [make.fun](https://make.fun/r/fntpv568) · AI agents build software for cash rewards</sub>
